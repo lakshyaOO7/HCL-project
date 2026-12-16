@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import pandas as pd
-from mlxtend.frequent_patterns import apriori, association_rules
 
 
 def clean_transactions(df: pd.DataFrame) -> pd.DataFrame:
@@ -40,6 +39,7 @@ def build_pair_counts(clean: pd.DataFrame) -> pd.DataFrame:
 
 
 def mine_rules(clean: pd.DataFrame, min_support: float, min_confidence: float):
+    from mlxtend.frequent_patterns import apriori, association_rules
     basket = pd.crosstab(clean["TransactionID"], clean["ProductID"]).gt(0)
     if basket.empty or basket.shape[1] < 2:
         itemsets = pd.DataFrame(columns=["support", "itemsets"])
