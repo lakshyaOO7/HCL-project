@@ -2,10 +2,14 @@
 
 **Project number:** 3  
 **Domain:** Retail and e-commerce  
+**Academic context:** 2nd Year — CSE-AIML  
 **Technology:** Python, Oracle SQL, Power BI  
 **Repository:** https://github.com/lakshyaOO7/HCL-project
 
 > **Evidence and integrity note:** This report documents project design, implementation approach, validation requirements and deliverables. No dataset was supplied with the brief, so it does not invent dataset dimensions, top product pairs, KPI values, dashboard screenshots, or test execution outcomes. Populate results only after running the pipeline and Oracle queries against the same licensed dataset.
+
+## Academic submission context
+This project is prepared as a second-year CSE-AIML academic project. The report intentionally excludes student-specific identification numbers.
 
 ## 1. Project overview
 Market Basket Analysis examines transaction-level retail records to identify products that tend to appear together in the same shopping basket. Python is used for data preparation, frequent itemset mining and association rules; Oracle SQL independently calculates item-pair co-occurrence counts; Power BI presents the resulting relationships for business exploration.
