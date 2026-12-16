@@ -67,6 +67,12 @@ for raw in source.splitlines():
         continue
     if not line.strip():
         continue
+    if line.startswith((
+        "**Project number:**", "**Student name:**", "**Roll number:**",
+        "**Branch:**", "**Academic year:**", "**Domain:**",
+        "**Technology:**", "**Repository:**"
+    )):
+        continue
     if line.startswith("> "):
         story.append(Paragraph("<b>Note:</b> " + inline_markup(line[2:]), styles["SmallCustom"]))
         story.append(Spacer(1, 5))
@@ -87,7 +93,7 @@ for raw in source.splitlines():
                 ["Technology Stack", "Python · Oracle SQL · Power BI"],
                 ["Repository", "github.com/lakshyaOO7/HCL-project"],
             ]
-            cover_table = Table(cover_rows, colWidths=[42*mm, 108*mm], rowHeights=[18*mm]*8)
+            cover_table = Table(cover_rows, colWidths=[42*mm, 108*mm], rowHeights=[7*mm]*8)
             cover_table.setStyle(TableStyle([
                 ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#EAF0F8")),
                 ("TEXTCOLOR", (0, 0), (-1, -1), colors.HexColor("#202124")),
