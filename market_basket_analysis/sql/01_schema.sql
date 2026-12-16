@@ -1,0 +1,17 @@
+-- Oracle schema for cleaned basket-presence records.
+-- Adapt names/types to your environment. Load one row per transaction-product pair.
+CREATE TABLE FACT_BASKET_ITEM (
+    TRANSACTION_ID VARCHAR2(100) NOT NULL,
+    PRODUCT_ID     VARCHAR2(100) NOT NULL,
+    PRODUCT_NAME   VARCHAR2(500),
+    CONSTRAINT PK_FACT_BASKET_ITEM PRIMARY KEY (TRANSACTION_ID, PRODUCT_ID)
+);
+
+CREATE INDEX IX_FBI_PRODUCT ON FACT_BASKET_ITEM(PRODUCT_ID);
+CREATE INDEX IX_FBI_TRANSACTION ON FACT_BASKET_ITEM(TRANSACTION_ID);
+
+-- Optional dimension table if product attributes are available.
+CREATE TABLE DIM_PRODUCT (
+    PRODUCT_ID   VARCHAR2(100) PRIMARY KEY,
+    PRODUCT_NAME VARCHAR2(500)
+);
