@@ -76,6 +76,31 @@ for raw in source.splitlines():
             story.append(Paragraph(inline_markup(line[2:]), styles["CoverTitle"]))
             story.append(Paragraph("Professional Technical Project Report", styles["H2Custom"]))
             story.append(Spacer(1, 8))
+            from reportlab.platypus import Table, TableStyle
+            cover_rows = [
+                ["Project Number", "3"],
+                ["Student Name", "Lakshya Singh Tomer"],
+                ["Roll Number", "2500321530105"],
+                ["Branch", "CSE-AIML"],
+                ["Academic Year", "2nd Year"],
+                ["Domain", "Retail and e-commerce"],
+                ["Technology Stack", "Python · Oracle SQL · Power BI"],
+                ["Repository", "github.com/lakshyaOO7/HCL-project"],
+            ]
+            cover_table = Table(cover_rows, colWidths=[42*mm, 108*mm], rowHeights=[18*mm]*8)
+            cover_table.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#EAF0F8")),
+                ("TEXTCOLOR", (0, 0), (-1, -1), colors.HexColor("#202124")),
+                ("FONTNAME", (0, 0), (0, -1), "Helvetica-Bold"),
+                ("FONTNAME", (1, 0), (1, -1), "Helvetica"),
+                ("FONTSIZE", (0, 0), (-1, -1), 8.5),
+                ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#B8C9DF")),
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 9),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+            ]))
+            story.append(cover_table)
+            story.append(Spacer(1, 12))
             first_title = False
         else:
             story.append(Paragraph(inline_markup(line[2:]), styles["H1Custom"]))
