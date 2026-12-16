@@ -1,0 +1,39 @@
+name: Build Market Basket Analysis PDF
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "market_basket_analysis/docs/PROJECT_REPORT.md"
+      - "market_basket_analysis/docs/build_report.py"
+      - ".github/workflows/build-market-basket-pdf.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PDF dependency
+        run: python -m pip install reportlab
+      - name: Generate report PDF
+        run: python market_basket_analysis/docs/build_report.py
+      - name: Commit generated PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market_basket_analysis/docs/Market_Basket_Analysis_Project_Report.pdf
+          if git diff --cached --quiet; then
+            echo "PDF is already up to date."
+          else
+            git commit -m "Build Market Basket Analysis project PDF"
+            git push
+          fi
