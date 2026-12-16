@@ -2,10 +2,15 @@
 
 **Project:** 3  
 **Domain:** Retail and e-commerce  
+**Academic context:** 2nd Year — CSE-AIML  
 **Stack:** Python, Oracle SQL, Power BI
 
 ## Overview
 Discover frequently co-purchased products from transaction-level retail data. The workflow cleans basket lines, mines frequent itemsets and directional association rules, exports ranked pairs, and provides Oracle SQL queries for independent pair-count verification.
+
+## Report
+- [Technical report (Markdown)](docs/PROJECT_REPORT.md)
+- [Professional PDF report](docs/Market_Basket_Analysis_Project_Report.pdf)
 
 ## Dataset
 Place a CSV at `data/raw/transactions.csv` (or pass another path to the CLI). Required columns are `TransactionID` and `ProductID`; `ProductName` is optional. Each row represents a transaction-product line. Obtain a retail/grocery dataset from a source whose licence permits your intended use, and record its URL, licence, date accessed, row count and schema here before submission. Raw customer data should not be committed.
