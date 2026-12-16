@@ -1,8 +1,11 @@
 # Market Basket Analysis — Technical Project Report
 
 **Project number:** 3  
+**Student name:** Lakshya Singh Tomer  
+**Roll number:** 2500321530105  
+**Branch:** CSE-AIML  
+**Academic year:** 2nd Year  
 **Domain:** Retail and e-commerce  
-**Academic context:** 2nd Year — CSE-AIML  
 **Technology:** Python, Oracle SQL, Power BI  
 **Repository:** https://github.com/lakshyaOO7/HCL-project
 
