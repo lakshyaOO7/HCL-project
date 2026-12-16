@@ -46,7 +46,7 @@ def mine_rules(clean: pd.DataFrame, min_support: float, min_confidence: float):
         rules = pd.DataFrame(columns=["antecedents", "consequents", "support", "confidence", "lift"])
     else:
         itemsets = apriori(basket, min_support=min_support, use_colnames=True)
-        if itemsets.empty:
+        if itemsets.empty or itemsets["itemsets"].map(len).max() < 2:
             rules = pd.DataFrame(columns=["antecedents", "consequents", "support", "confidence", "lift"])
         else:
             rules = association_rules(itemsets, metric="confidence", min_threshold=min_confidence)
