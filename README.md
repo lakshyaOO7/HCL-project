@@ -5,12 +5,13 @@ This repository contains data analytics projects developed for the HCL project p
 ## Project 3 — Market Basket Analysis
 
 **Domain:** Retail and e-commerce  
+**Academic context:** 2nd Year — CSE-AIML  
 **Technology:** Python, Oracle SQL, Power BI
 
 Market Basket Analysis identifies products frequently purchased together using transaction-level retail data. The project includes Python basket cleaning and association-rule mining, Oracle SQL self-join queries for independent pair-count verification, automated edge-case tests, KPI documentation, and a Power BI dashboard specification.
 
 - **Project documentation:** [Market Basket Analysis README](market_basket_analysis/README.md)
-- **Technical report:** [Project report (Markdown)](market_basket_analysis/docs/PROJECT_REPORT.md)
+- **Technical report:** [Project report (Markdown)](market_basket_analysis/docs/PROJECT_REPORT.md) · [PDF report](market_basket_analysis/docs/Market_Basket_Analysis_Project_Report.pdf)
 - **KPI definitions:** [KPI methodology](market_basket_analysis/docs/KPI_DEFINITIONS.md)
 - **Python implementation:** [run_analysis.py](market_basket_analysis/src/run_analysis.py)
 - **Oracle SQL:** [Schema](market_basket_analysis/sql/01_schema.sql) · [Pair analysis](market_basket_analysis/sql/02_pair_analysis.sql)
